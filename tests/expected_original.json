@@ -1,0 +1,1606 @@
+[
+ {
+  "request": {
+   "case_id": "Case-0",
+   "nx": 101,
+   "nt": 21
+  },
+  "T_min": -0.00039424154919629265,
+  "T_max": 0.9999561622276593,
+  "max_imbalance": 0.00011754089029723992,
+  "dU_final": -0.624325760430242,
+  "Q_final": -0.624345677847364,
+  "window_note": "Full interval t in [0, 1.0]s",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Executed at preview grid (101x21); historical canonical gates were audited at 101x201."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Compliant",
+    "BC Evidence Present (Diagnostic)",
+    "PDE Residual Compliant",
+    "Energy Conservation Compliant",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-0)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.00044478697964471005,
+   "l_inf": 0.0004803041683153729,
+   "rmse": 0.00011956035885675376,
+   "mae": 9.433815233454452e-05,
+   "primary_max_imbalance": 0.00011754089029723992,
+   "reference_max_imbalance": 0.0006268442802115916,
+   "du_rel_diff": 1.5388123351954972e-05,
+   "coarse_rel_l2": null,
+   "limitations": null,
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Executed at preview grid (101x21); historical canonical gates were audited at 101x201."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass",
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Compliant",
+     "BC Evidence Present (Diagnostic)",
+     "PDE Residual Compliant",
+     "Energy Conservation Compliant",
+     "Reference Comparison Compliant",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-1A",
+   "nx": 101,
+   "nt": 21
+  },
+  "T_min": 337.613046169281,
+  "T_max": 402.32611894607544,
+  "max_imbalance": 0.009347440267313132,
+  "dU_final": -25586521.542119987,
+  "Q_final": -25584376.491606236,
+  "window_note": "Full interval t in [0, 1000.0]s",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Executed at preview grid (101x21); historical canonical gates were audited at 101x201.",
+    "Initial-condition corner discrepancy: max |T(x,0) - T0| = 8.47 K (diagnostic threshold 2 K).",
+    "Early-window stored-energy discrepancy vs reference reaches 5.92% (diagnostic warning threshold 2.0%; canonical baseline peak = 5.92%)."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "warning",
+    "pass_with_limitations",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Corner Limitation",
+    "BC Evidence Present (Step/Flux Caveat)",
+    "PDE Residual Compliant",
+    "Energy Gate Passed (Delta U Caveat)",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1A)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.004212481249651931,
+   "l_inf": 8.470451831817627,
+   "rmse": 0.3441871425691411,
+   "mae": 0.07078257064246779,
+   "primary_max_imbalance": 0.009347440267313132,
+   "reference_max_imbalance": 0.4591656821828567,
+   "du_rel_diff": 0.0012557607743284454,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020)."
+   ],
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Executed at preview grid (101x21); historical canonical gates were audited at 101x201.",
+     "Initial-condition corner discrepancy: max |T(x,0) - T0| = 8.47 K (diagnostic threshold 2 K).",
+     "Early-window stored-energy discrepancy vs reference reaches 5.92% (diagnostic warning threshold 2.0%; live max-over-time |Delta U - Delta U_ref| = 1.60%; canonical baseline peak = 5.92%)."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "warning",
+     "pass_with_limitations",
+     "pass",
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Corner Limitation",
+     "BC Evidence Present (Step/Flux Caveat)",
+     "PDE Residual Compliant",
+     "Energy Gate Passed (Delta U Caveat)",
+     "Reference Comparison Compliant",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-1B",
+   "nx": 101,
+   "nt": 21
+  },
+  "T_min": 300.0926221193378,
+  "T_max": 400.010523953922,
+  "max_imbalance": 1.5183518391588141e-05,
+  "dU_final": -918.8208369463682,
+  "Q_final": -834.9692892744474,
+  "window_note": "Full interval t in [0, 2000.0]s",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Executed at preview grid (101x21); historical canonical gates were audited at 101x201."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Compliant",
+    "BC Evidence Present (Diagnostic)",
+    "PDE Residual Compliant",
+    "Energy Conservation Compliant",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1B)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.00030693489846850253,
+   "l_inf": 0.09507028786970295,
+   "rmse": 0.01687307715346416,
+   "mae": 0.01193154194537701,
+   "primary_max_imbalance": 1.5183518391588141e-05,
+   "reference_max_imbalance": 8.996785732276233e-16,
+   "du_rel_diff": null,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "delta_u_rel_diff_at_final is null because net stored-energy change of the reference is ~0 (adiabatic redistribution)."
+   ],
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Executed at preview grid (101x21); historical canonical gates were audited at 101x201."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass",
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Compliant",
+     "BC Evidence Present (Diagnostic)",
+     "PDE Residual Compliant",
+     "Energy Conservation Compliant",
+     "Reference Comparison Compliant",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-0",
+   "nx": 101,
+   "nt": 21,
+   "execution_mode": "reference"
+  },
+  "T_min": 0.0,
+  "T_max": 1.0,
+  "max_imbalance": 0.0006268442802115916,
+  "dU_final": -0.6243353677798944,
+  "Q_final": -0.6245459347564584,
+  "window_note": "Full interval t in [0, 1.0]s",
+  "before": {
+   "overall_status": "reference_only",
+   "overall_label": "Canonical Reference Solver",
+   "limitations": null,
+   "axes": [
+    "not_applicable",
+    "pass",
+    "pass",
+    "not_applicable",
+    "not_applicable",
+    "not_run",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Reference Run",
+    "IC Compliant",
+    "BCs Enforced (Reference Solver)",
+    "PDE Residual N/A (Reference)",
+    "Reference Energy Audit (Informational)",
+    "Comparison Not Run",
+    "Canonical Preset (Reference Mode)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-0)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.0,
+   "l_inf": 0.0,
+   "rmse": 0.0,
+   "mae": 0.0,
+   "primary_max_imbalance": 0.0006268442802115916,
+   "reference_max_imbalance": 0.0006268442802115916,
+   "du_rel_diff": 0.0,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Primary simulation itself was produced by a reference solver rather than a neural network prediction."
+   ],
+   "verdict": {
+    "overall_status": "reference_only",
+    "overall_label": "Canonical Reference Solver",
+    "limitations": null,
+    "axes": [
+     "not_applicable",
+     "pass",
+     "pass",
+     "not_applicable",
+     "not_applicable",
+     "not_applicable",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Reference Run",
+     "IC Compliant",
+     "BCs Enforced (Reference Solver)",
+     "PDE Residual N/A (Reference)",
+     "Reference Energy Audit (Informational)",
+     "Reference Discretization Parity",
+     "Canonical Preset (Reference Mode)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "reference_only",
+  "job_label": "Canonical Reference Solver"
+ },
+ {
+  "request": {
+   "case_id": "Case-1A",
+   "nx": 101,
+   "nt": 21,
+   "execution_mode": "reference"
+  },
+  "T_min": 337.6057476850355,
+  "T_max": 400.0,
+  "max_imbalance": 0.4591656821828567,
+  "dU_final": -25618692.49124007,
+  "Q_final": -24847220.46961758,
+  "window_note": "Full interval t in [0, 1000.0]s",
+  "before": {
+   "overall_status": "reference_only",
+   "overall_label": "Canonical Reference Solver",
+   "limitations": null,
+   "axes": [
+    "not_applicable",
+    "pass",
+    "pass",
+    "not_applicable",
+    "not_applicable",
+    "not_run",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Reference Run",
+    "IC Compliant",
+    "BCs Enforced (Reference Solver)",
+    "PDE Residual N/A (Reference)",
+    "Reference Energy Audit (Informational)",
+    "Comparison Not Run",
+    "Canonical Preset (Reference Mode)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1A)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.0,
+   "l_inf": 0.0,
+   "rmse": 0.0,
+   "mae": 0.0,
+   "primary_max_imbalance": 0.4591656821828567,
+   "reference_max_imbalance": 0.4591656821828567,
+   "du_rel_diff": 0.0,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020).",
+    "Primary simulation itself was produced by a reference solver rather than a neural network prediction."
+   ],
+   "verdict": {
+    "overall_status": "reference_only",
+    "overall_label": "Canonical Reference Solver",
+    "limitations": null,
+    "axes": [
+     "not_applicable",
+     "pass",
+     "pass",
+     "not_applicable",
+     "not_applicable",
+     "not_applicable",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Reference Run",
+     "IC Compliant",
+     "BCs Enforced (Reference Solver)",
+     "PDE Residual N/A (Reference)",
+     "Reference Energy Audit (Informational)",
+     "Reference Discretization Parity",
+     "Canonical Preset (Reference Mode)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "reference_only",
+  "job_label": "Canonical Reference Solver"
+ },
+ {
+  "request": {
+   "case_id": "Case-1B",
+   "nx": 101,
+   "nt": 21,
+   "execution_mode": "reference"
+  },
+  "T_min": 300.0,
+  "T_max": 400.0,
+  "max_imbalance": 8.996785732276233e-16,
+  "dU_final": 1.4901161193847656e-08,
+  "Q_final": -1.1368683772161606e-07,
+  "window_note": "Full interval t in [0, 2000.0]s",
+  "before": {
+   "overall_status": "reference_only",
+   "overall_label": "Canonical Reference Solver",
+   "limitations": null,
+   "axes": [
+    "not_applicable",
+    "pass",
+    "pass",
+    "not_applicable",
+    "not_applicable",
+    "not_run",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Reference Run",
+    "IC Compliant",
+    "BCs Enforced (Reference Solver)",
+    "PDE Residual N/A (Reference)",
+    "Reference Energy Audit (Informational)",
+    "Comparison Not Run",
+    "Canonical Preset (Reference Mode)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1B)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.0,
+   "l_inf": 0.0,
+   "rmse": 0.0,
+   "mae": 0.0,
+   "primary_max_imbalance": 8.996785732276233e-16,
+   "reference_max_imbalance": 8.996785732276233e-16,
+   "du_rel_diff": null,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Primary simulation itself was produced by a reference solver rather than a neural network prediction.",
+    "delta_u_rel_diff_at_final is null because net stored-energy change of the reference is ~0 (adiabatic redistribution)."
+   ],
+   "verdict": {
+    "overall_status": "reference_only",
+    "overall_label": "Canonical Reference Solver",
+    "limitations": null,
+    "axes": [
+     "not_applicable",
+     "pass",
+     "pass",
+     "not_applicable",
+     "not_applicable",
+     "not_applicable",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Reference Run",
+     "IC Compliant",
+     "BCs Enforced (Reference Solver)",
+     "PDE Residual N/A (Reference)",
+     "Reference Energy Audit (Informational)",
+     "Reference Discretization Parity",
+     "Canonical Preset (Reference Mode)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "reference_only",
+  "job_label": "Canonical Reference Solver"
+ },
+ {
+  "request": {
+   "case_id": "Case-1C",
+   "nx": 101,
+   "nt": 21,
+   "execution_mode": "reference"
+  },
+  "T_min": 300.0,
+  "T_max": 400.0,
+  "max_imbalance": 0.004067088066913675,
+  "dU_final": 49279504.39779703,
+  "Q_final": 49305610.452778324,
+  "window_note": "Post-step window t >= 60.00s (odd Nt=19)",
+  "before": {
+   "overall_status": "reference_only",
+   "overall_label": "Canonical Reference Solver",
+   "limitations": null,
+   "axes": [
+    "not_applicable",
+    "pass",
+    "pass",
+    "not_applicable",
+    "not_applicable",
+    "not_run",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Reference-Only (No Canonical PINN)",
+    "IC Compliant",
+    "BCs Enforced (Reference Solver)",
+    "PDE Residual N/A (Reference)",
+    "Reference Energy Audit (Informational)",
+    "Comparison Not Run",
+    "Canonical Reference-Only Preset",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1C)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.0,
+   "l_inf": 0.0,
+   "rmse": 0.0,
+   "mae": 0.0,
+   "primary_max_imbalance": 0.004067088066913675,
+   "reference_max_imbalance": 0.004067088066913675,
+   "du_rel_diff": 0.0,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020).",
+    "Primary simulation itself was produced by a reference solver rather than a neural network prediction."
+   ],
+   "verdict": {
+    "overall_status": "reference_only",
+    "overall_label": "Canonical Reference Solver",
+    "limitations": null,
+    "axes": [
+     "not_applicable",
+     "pass",
+     "pass",
+     "not_applicable",
+     "not_applicable",
+     "not_applicable",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Reference-Only (No Canonical PINN)",
+     "IC Compliant",
+     "BCs Enforced (Reference Solver)",
+     "PDE Residual N/A (Reference)",
+     "Reference Energy Audit (Informational)",
+     "Reference Discretization Parity",
+     "Canonical Reference-Only Preset",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "reference_only",
+  "job_label": "Canonical Reference Solver"
+ },
+ {
+  "request": {
+   "case_id": "Case-2A",
+   "nx": 51,
+   "ny": 51,
+   "nt": 21
+  },
+  "T_min": 299.8344443483971,
+  "T_max": 399.96594530958936,
+  "max_imbalance": 0.00017338693457853968,
+  "dU_final": -15925840.642139105,
+  "Q_final": -15926114.015436826,
+  "window_note": "Full interval t in [0, 1000.0]s",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Executed at preview grid (51x51x21); historical canonical gates were audited at 101x101x101."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Compliant",
+    "BC Evidence Present (Diagnostic)",
+    "PDE Residual Compliant",
+    "Energy Conservation Compliant",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-2A)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.0008908190570183266,
+   "l_inf": 0.2343079926166638,
+   "rmse": 0.020663143541306345,
+   "mae": 0.01394579244079545,
+   "primary_max_imbalance": 0.00017338693457853968,
+   "reference_max_imbalance": 0.001378840553600977,
+   "du_rel_diff": 9.47627683294922e-05,
+   "coarse_rel_l2": null,
+   "limitations": null,
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Executed at preview grid (51x51x21); historical canonical gates were audited at 101x101x101."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass",
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Compliant",
+     "BC Evidence Present (Diagnostic)",
+     "PDE Residual Compliant",
+     "Energy Conservation Compliant",
+     "Reference Comparison Compliant",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-2B",
+   "nx": 51,
+   "ny": 51,
+   "nt": 21
+  },
+  "T_min": 299.7954193230428,
+  "T_max": 400.18110208436804,
+  "max_imbalance": 0.007601095768149797,
+  "dU_final": 3071783.067291503,
+  "Q_final": 3087013.1206184714,
+  "window_note": "Post-step window t >= 100.00s (odd Nt=19)",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Executed at preview grid (51x51x21); historical canonical gates were audited at 101x101x101.",
+    "Case-2B initial-condition hotspot/wall smoothing L_inf = 0.906 K.",
+    "Early-window stored-energy discrepancy vs reference reaches 3.11% (diagnostic warning threshold 2.0%; canonical baseline peak = 3.11%)."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "pass_with_limitations",
+    "pass_with_limitations",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Within Bounds (Startup Smoothing)",
+    "BC Evidence Present (Step/Flux Caveat)",
+    "PDE Residual Compliant",
+    "Energy Gate Passed (Delta U Caveat)",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "2D Sparse Crank-Nicolson (splu, Validated 101x101x201 Methodology)",
+   "kind": "validated_benchmark_subgrid",
+   "rel_l2": 0.00340472557961554,
+   "l_inf": 0.9055616818477574,
+   "rmse": 0.08760898336210611,
+   "mae": 0.05482815745829509,
+   "primary_max_imbalance": 0.007601095768149797,
+   "reference_max_imbalance": 0.012399696754980621,
+   "du_rel_diff": 0.0021648662313620563,
+   "coarse_rel_l2": 0.013423047473044835,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020).",
+    "Validated 101x101x201 Crank-Nicolson reference was mapped onto request grid 51x51x21 via exact_aligned_subgrid; see coarse_reference_comparison for on-grid CN sensitivity."
+   ],
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Executed at preview grid (51x51x21); historical canonical gates were audited at 101x101x101.",
+     "Case-2B initial-condition hotspot/wall smoothing L_inf = 0.906 K.",
+     "Early-window stored-energy discrepancy vs reference reaches 3.11% (diagnostic warning threshold 2.0%; live max-over-time |Delta U - Delta U_ref| = 0.22%; canonical baseline peak = 3.11%)."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "pass_with_limitations",
+     "pass_with_limitations",
+     "pass",
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Within Bounds (Startup Smoothing)",
+     "BC Evidence Present (Step/Flux Caveat)",
+     "PDE Residual Compliant",
+     "Energy Gate Passed (Delta U Caveat)",
+     "Reference Comparison Compliant",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-2B",
+   "nx": 51,
+   "ny": 51,
+   "nt": 21,
+   "execution_mode": "reference"
+  },
+  "T_min": 300.00037266531723,
+  "T_max": 400.0,
+  "max_imbalance": 0.008507678875225641,
+  "dU_final": 3160647.667177477,
+  "Q_final": 3155499.3808837254,
+  "window_note": "Post-step window t >= 100.00s (odd Nt=19)",
+  "before": {
+   "overall_status": "reference_only",
+   "overall_label": "Canonical Reference Solver (Coarse Grid)",
+   "limitations": [
+    "Coarse/on-grid Crank-Nicolson discretization (51x51x21): numerical discretization accuracy differs from analytical/validated canonical benchmark."
+   ],
+   "axes": [
+    "not_applicable",
+    "pass",
+    "pass",
+    "not_applicable",
+    "not_applicable",
+    "not_run",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Reference Run (Coarse Grid)",
+    "IC Compliant",
+    "BCs Enforced (Reference Solver)",
+    "PDE Residual N/A (Reference)",
+    "Reference Energy Audit (Informational)",
+    "Comparison Not Run",
+    "Canonical Preset (Reference Mode)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "2D Sparse Crank-Nicolson (splu, Validated 101x101x201 Methodology)",
+   "kind": "validated_benchmark_subgrid",
+   "rel_l2": 0.012883394226560948,
+   "l_inf": 3.497407851607761,
+   "rmse": 0.3315101449584916,
+   "mae": 0.11245057859793942,
+   "primary_max_imbalance": 0.008507678875225641,
+   "reference_max_imbalance": 0.012399696754980621,
+   "du_rel_diff": 2.381912361264777e-05,
+   "coarse_rel_l2": 0.0,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020).",
+    "Validated 101x101x201 Crank-Nicolson reference was mapped onto request grid 51x51x21 via exact_aligned_subgrid; see coarse_reference_comparison for on-grid CN sensitivity.",
+    "Primary simulation itself was produced by a reference solver rather than a neural network prediction."
+   ],
+   "verdict": {
+    "overall_status": "reference_only",
+    "overall_label": "Canonical Reference Solver (Coarse Grid)",
+    "limitations": [
+     "Coarse/on-grid Crank-Nicolson discretization (51x51x21): numerical discretization accuracy differs from analytical/validated canonical benchmark."
+    ],
+    "axes": [
+     "not_applicable",
+     "pass",
+     "pass",
+     "not_applicable",
+     "not_applicable",
+     "not_applicable",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Reference Run (Coarse Grid)",
+     "IC Compliant",
+     "BCs Enforced (Reference Solver)",
+     "PDE Residual N/A (Reference)",
+     "Reference Energy Audit (Informational)",
+     "Reference Discretization Parity",
+     "Canonical Preset (Reference Mode)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "reference_only",
+  "job_label": "Canonical Reference Solver (Coarse Grid)"
+ },
+ {
+  "request": {
+   "case_id": "Case-1A",
+   "nx": 101,
+   "nt": 51
+  },
+  "T_min": 337.613046169281,
+  "T_max": 402.32611894607544,
+  "max_imbalance": 0.006730551274074053,
+  "dU_final": -25586521.542119987,
+  "Q_final": -25587561.50305271,
+  "window_note": "Full interval t in [0, 1000.0]s",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Executed at preview grid (101x51); historical canonical gates were audited at 101x201.",
+    "Initial-condition corner discrepancy: max |T(x,0) - T0| = 8.47 K (diagnostic threshold 2 K).",
+    "Early-window stored-energy discrepancy vs reference reaches 5.92% (diagnostic warning threshold 2.0%; canonical baseline peak = 5.92%)."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "warning",
+    "pass_with_limitations",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Corner Limitation",
+    "BC Evidence Present (Step/Flux Caveat)",
+    "PDE Residual Compliant",
+    "Energy Gate Passed (Delta U Caveat)",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1A)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.002759371518778905,
+   "l_inf": 8.470451831817627,
+   "rmse": 0.22519070378315117,
+   "mae": 0.050544657504559595,
+   "primary_max_imbalance": 0.006730551274074053,
+   "reference_max_imbalance": 0.1875831435744306,
+   "du_rel_diff": 0.0012557607743284454,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020)."
+   ],
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Executed at preview grid (101x51); historical canonical gates were audited at 101x201.",
+     "Initial-condition corner discrepancy: max |T(x,0) - T0| = 8.47 K (diagnostic threshold 2 K).",
+     "Early-window stored-energy discrepancy vs reference reaches 5.92% (diagnostic warning threshold 2.0%; live max-over-time |Delta U - Delta U_ref| = 5.92%; canonical baseline peak = 5.92%)."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "warning",
+     "pass_with_limitations",
+     "pass",
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Corner Limitation",
+     "BC Evidence Present (Step/Flux Caveat)",
+     "PDE Residual Compliant",
+     "Energy Gate Passed (Delta U Caveat)",
+     "Reference Comparison Compliant",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-1A",
+   "nx": 101,
+   "nt": 201
+  },
+  "T_min": 337.613046169281,
+  "T_max": 402.32611894607544,
+  "max_imbalance": 0.006968725422229721,
+  "dU_final": -25586521.513422333,
+  "Q_final": -25587534.955392286,
+  "window_note": "Full interval t in [0, 1000.0]s",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Initial-condition corner discrepancy: max |T(x,0) - T0| = 8.47 K (diagnostic threshold 2 K).",
+    "Early-window stored-energy discrepancy vs reference reaches 5.92% (diagnostic warning threshold 2.0%; canonical baseline peak = 5.92%)."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "warning",
+    "pass_with_limitations",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Corner Limitation",
+    "BC Evidence Present (Step/Flux Caveat)",
+    "PDE Residual Compliant",
+    "Energy Gate Passed (Delta U Caveat)",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1A)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.0016616349452541217,
+   "l_inf": 8.470451831817627,
+   "rmse": 0.13552605096400538,
+   "mae": 0.04228498145678597,
+   "primary_max_imbalance": 0.006968725422229721,
+   "reference_max_imbalance": 0.09169195296489849,
+   "du_rel_diff": 0.0012557618945126475,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020)."
+   ],
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Initial-condition corner discrepancy: max |T(x,0) - T0| = 8.47 K (diagnostic threshold 2 K).",
+     "Early-window stored-energy discrepancy vs reference reaches 5.92% (diagnostic warning threshold 2.0%; live max-over-time |Delta U - Delta U_ref| = 5.92%; canonical baseline peak = 5.92%)."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "warning",
+     "pass_with_limitations",
+     "pass",
+     "pass_with_limitations",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Corner Limitation",
+     "BC Evidence Present (Step/Flux Caveat)",
+     "PDE Residual Compliant",
+     "Energy Gate Passed (Delta U Caveat)",
+     "Reference Comparison Compliant",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-2B",
+   "nx": 41,
+   "ny": 61,
+   "nt": 31
+  },
+  "T_min": 299.79528843842127,
+  "T_max": 400.18110208436804,
+  "max_imbalance": 0.005939576354625993,
+  "dU_final": 3469310.150066818,
+  "Q_final": 3481098.789499843,
+  "window_note": "Post-step window t >= 66.67s (odd Nt=29)",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Executed at preview grid (41x61x31); historical canonical gates were audited at 101x101x101.",
+    "Case-2B initial-condition hotspot/wall smoothing L_inf = 0.900 K.",
+    "Early-window stored-energy discrepancy vs reference reaches 3.11% (diagnostic warning threshold 2.0%; canonical baseline peak = 3.11%)."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "pass_with_limitations",
+    "pass_with_limitations",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Within Bounds (Startup Smoothing)",
+    "BC Evidence Present (Step/Flux Caveat)",
+    "PDE Residual Compliant",
+    "Energy Gate Passed (Delta U Caveat)",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "2D Sparse Crank-Nicolson (splu, Validated 101x101x201 Methodology)",
+   "kind": "validated_benchmark_interpolated",
+   "rel_l2": 0.003142183224406369,
+   "l_inf": 0.90118717870007,
+   "rmse": 0.08100340188078335,
+   "mae": 0.052829664353964856,
+   "primary_max_imbalance": 0.005939576354625993,
+   "reference_max_imbalance": 0.010798292554445333,
+   "du_rel_diff": 0.0022032815490635642,
+   "coarse_rel_l2": 0.009150713482930327,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020).",
+    "Validated 101x101x201 Crank-Nicolson reference was mapped onto request grid 41x61x31 via RegularGridInterpolator(linear); see coarse_reference_comparison for on-grid CN sensitivity."
+   ],
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Executed at preview grid (41x61x31); historical canonical gates were audited at 101x101x101.",
+     "Case-2B initial-condition hotspot/wall smoothing L_inf = 0.900 K.",
+     "Early-window stored-energy discrepancy vs reference reaches 3.11% (diagnostic warning threshold 2.0%; live max-over-time |Delta U - Delta U_ref| = 0.24%; canonical baseline peak = 3.11%)."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "pass_with_limitations",
+     "pass_with_limitations",
+     "pass",
+     "pass_with_limitations",
+     "pass_with_limitations",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Within Bounds (Startup Smoothing)",
+     "BC Evidence Present (Step/Flux Caveat)",
+     "PDE Residual Compliant",
+     "Energy Gate Passed (Delta U Caveat)",
+     "Validated Ref Parity (Interpolated)",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-2B",
+   "nx": 21,
+   "ny": 21,
+   "nt": 401
+  },
+  "T_min": 299.7968809598894,
+  "T_max": 400.18110208436804,
+  "max_imbalance": 0.0076009802885876965,
+  "dU_final": 4295096.160068135,
+  "Q_final": 4301006.280336962,
+  "window_note": "Post-step window t >= 20.00s (odd Nt=393)",
+  "before": {
+   "overall_status": "pass_with_limitations",
+   "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+   "limitations": [
+    "Executed at preview grid (21x21x401); historical canonical gates were audited at 101x101x101.",
+    "Case-2B initial-condition hotspot/wall smoothing L_inf = 0.860 K.",
+    "Early-window stored-energy discrepancy vs reference reaches 3.11% (diagnostic warning threshold 2.0%; canonical baseline peak = 3.11%)."
+   ],
+   "axes": [
+    "pass_with_limitations",
+    "pass_with_limitations",
+    "pass_with_limitations",
+    "pass",
+    "pass_with_limitations",
+    "pass",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Canonical Gates Passed (Caveats)",
+    "IC Within Bounds (Startup Smoothing)",
+    "BC Evidence Present (Step/Flux Caveat)",
+    "PDE Residual Compliant",
+    "Energy Gate Passed (Delta U Caveat)",
+    "Canonical Baseline Verified (Live Pending)",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "2D Sparse Crank-Nicolson (splu, Non-Authoritative High-Nt 101x101x401)",
+   "kind": "non_authoritative_high_nt_cn",
+   "rel_l2": 0.0027484925410397945,
+   "l_inf": 0.8600120015412358,
+   "rmse": 0.07153792695033757,
+   "mae": 0.050530847065626244,
+   "primary_max_imbalance": 0.0076009802885876965,
+   "reference_max_imbalance": 0.08930382951566102,
+   "du_rel_diff": 0.0021686039621499403,
+   "coarse_rel_l2": 0.004224567478351533,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020).",
+    "Validated 101x101x201 Crank-Nicolson reference was mapped onto request grid 21x21x401 via exact_time_spatial_subgrid_high_nt_cn; see coarse_reference_comparison for on-grid CN sensitivity.",
+    "High-Nt comparison (21x21x401, dt=2.50s) exceeds canonical 101x101x201 (dt=5.0s) validated methodology; solved CN directly at requested nt to avoid up to 25 K wall-step temporal interpolation error, and verdict is non-authoritative."
+   ],
+   "verdict": {
+    "overall_status": "pass_with_limitations",
+    "overall_label": "Canonical Gates Passed (With Disclosed Limitations)",
+    "limitations": [
+     "Executed at preview grid (21x21x401); historical canonical gates were audited at 101x101x101.",
+     "Case-2B initial-condition hotspot/wall smoothing L_inf = 0.860 K.",
+     "Early-window stored-energy discrepancy vs reference reaches 3.11% (diagnostic warning threshold 2.0%; live max-over-time |Delta U - Delta U_ref| = 1.17%; canonical baseline peak = 3.11%).",
+     "High-Nt comparison (non_authoritative_high_nt_cn, rel L2 = 0.2748%) exceeds the canonical 101x101x201 (dt=5.0s) validated methodology (temporal upsampling across the t=0 wall step is avoided); verdict is informational/non-authoritative only."
+    ],
+    "axes": [
+     "pass_with_limitations",
+     "pass_with_limitations",
+     "pass_with_limitations",
+     "pass",
+     "pass_with_limitations",
+     "warning",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Canonical Gates Passed (Caveats)",
+     "IC Within Bounds (Startup Smoothing)",
+     "BC Evidence Present (Step/Flux Caveat)",
+     "PDE Residual Compliant",
+     "Energy Gate Passed (Delta U Caveat)",
+     "Non-Authoritative High-Nt CN (Unaudited nt > 201)",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "pass_with_limitations",
+  "job_label": "Canonical Gates Passed (With Disclosed Limitations)"
+ },
+ {
+  "request": {
+   "case_id": "Case-1C",
+   "nx": 101,
+   "nt": 201,
+   "execution_mode": "reference",
+   "reference_solver": "crank_nicolson"
+  },
+  "T_min": 300.0,
+  "T_max": 400.0000000000015,
+  "max_imbalance": 0.010110214383042956,
+  "dU_final": 71813137.43909821,
+  "Q_final": 71796622.12415773,
+  "window_note": "Post-step window t >= 6.00s (odd Nt=199)",
+  "before": {
+   "overall_status": "reference_only",
+   "overall_label": "Canonical Reference Solver (Coarse Grid)",
+   "limitations": [
+    "Coarse/on-grid Crank-Nicolson discretization (101x201): numerical discretization accuracy differs from analytical/validated canonical benchmark."
+   ],
+   "axes": [
+    "not_applicable",
+    "pass",
+    "pass",
+    "not_applicable",
+    "not_applicable",
+    "not_run",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Reference-Only (No Canonical PINN)",
+    "IC Compliant",
+    "BCs Enforced (Reference Solver)",
+    "PDE Residual N/A (Reference)",
+    "Reference Energy Audit (Informational)",
+    "Comparison Not Run",
+    "Canonical Reference-Only Preset",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1C)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.002428701121083638,
+   "l_inf": 6.637922784058333,
+   "rmse": 0.1153230559997009,
+   "mae": 0.008317954484482179,
+   "primary_max_imbalance": 0.010110214383042956,
+   "reference_max_imbalance": 0.008272226879075173,
+   "du_rel_diff": 1.064474482496706e-05,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020).",
+    "Primary simulation itself was produced by a reference solver rather than a neural network prediction."
+   ],
+   "verdict": {
+    "overall_status": "reference_only",
+    "overall_label": "Canonical Reference Solver (Coarse Grid)",
+    "limitations": [
+     "Coarse/on-grid Crank-Nicolson discretization (101x201): numerical discretization accuracy differs from analytical/validated canonical benchmark."
+    ],
+    "axes": [
+     "not_applicable",
+     "pass",
+     "pass",
+     "not_applicable",
+     "not_applicable",
+     "not_applicable",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Reference-Only (No Canonical PINN)",
+     "IC Compliant",
+     "BCs Enforced (Reference Solver)",
+     "PDE Residual N/A (Reference)",
+     "Reference Energy Audit (Informational)",
+     "Reference Discretization Parity",
+     "Canonical Reference-Only Preset",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "reference_only",
+  "job_label": "Canonical Reference Solver (Coarse Grid)"
+ },
+ {
+  "request": {
+   "case_id": null,
+   "execution_mode": "reference",
+   "dimension": 1,
+   "geometry": {
+    "Lx": 0.25
+   },
+   "t_max": 800.0,
+   "material": {
+    "name": "Steel",
+    "k": 45.0,
+    "rho": 7800.0,
+    "cp": 480.0
+   },
+   "nx": 81,
+   "nt": 61,
+   "initial_temperature": {
+    "kind": "gaussian_hotspot",
+    "t0_k": 310.0,
+    "amplitude_k": 60.0,
+    "center_x_m": 0.1,
+    "sigma_m": 0.04
+   },
+   "boundary_conditions": {
+    "left": {
+     "kind": "dirichlet",
+     "value": 360.0
+    },
+    "right": {
+     "kind": "robin",
+     "h": 180.0,
+     "t_inf": 295.0
+    }
+   }
+  },
+  "T_min": 309.5496378367693,
+  "T_max": 370.0,
+  "max_imbalance": 0.019072425425548187,
+  "dU_final": 3414317.5002549514,
+  "Q_final": 3393720.3732762104,
+  "window_note": "Post-step window t >= 26.67s (odd Nt=59)",
+  "before": {
+   "overall_status": "unvalidated",
+   "overall_label": "Unvalidated Custom / On-Demand",
+   "limitations": null,
+   "axes": [
+    "unvalidated",
+    "pass",
+    "unvalidated",
+    "not_applicable",
+    "unvalidated",
+    "not_run",
+    "unvalidated",
+    "pass"
+   ],
+   "labels": [
+    "Unvalidated Model Run",
+    "IC Compliant",
+    "BCs Enforced (Reference Solver)",
+    "PDE Residual N/A (Reference)",
+    "Unvalidated Energy Audit",
+    "Comparison Not Run",
+    "Custom Configuration (Unvalidated)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "1D Crank-Nicolson (solve_banded)",
+   "kind": "coarse_on_grid_cn",
+   "rel_l2": 0.0,
+   "l_inf": 0.0,
+   "rmse": 0.0,
+   "mae": 0.0,
+   "primary_max_imbalance": 0.019072425425548187,
+   "reference_max_imbalance": 0.019072425425548187,
+   "du_rel_diff": 0.0,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Custom configuration: reference comparison measures numerical parity on the selected grid only; canonical acceptance gates do not apply.",
+    "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020).",
+    "Coarse/on-grid Crank-Nicolson reference (81x61, dt=13.33s) includes discretization error and is NOT the validated canonical benchmark.",
+    "Primary simulation itself was produced by a reference solver rather than a neural network prediction."
+   ],
+   "verdict": {
+    "overall_status": "unvalidated",
+    "overall_label": "Unvalidated Custom / On-Demand",
+    "limitations": null,
+    "axes": [
+     "unvalidated",
+     "pass",
+     "unvalidated",
+     "not_applicable",
+     "unvalidated",
+     "unvalidated",
+     "unvalidated",
+     "pass"
+    ],
+    "labels": [
+     "Unvalidated Model Run",
+     "IC Compliant",
+     "BCs Enforced (Reference Solver)",
+     "PDE Residual N/A (Reference)",
+     "Unvalidated Energy Audit",
+     "Custom / On-Demand Parity",
+     "Custom Configuration (Unvalidated)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "unvalidated",
+  "job_label": "Unvalidated Custom / On-Demand"
+ },
+ {
+  "request": {
+   "case_id": null,
+   "execution_mode": "reference",
+   "dimension": 2,
+   "geometry": {
+    "Lx": 0.3,
+    "Ly": 0.2
+   },
+   "t_max": 600.0,
+   "material": {
+    "name": "Steel",
+    "k": 45.0,
+    "rho": 7800.0,
+    "cp": 480.0
+   },
+   "nx": 41,
+   "ny": 31,
+   "nt": 41,
+   "initial_temperature": {
+    "kind": "sine",
+    "t0_k": 320.0,
+    "amplitude_k": 40.0
+   },
+   "boundary_conditions": {
+    "left": {
+     "kind": "neumann",
+     "value": 5000.0
+    },
+    "right": {
+     "kind": "dirichlet",
+     "value": 320.0
+    },
+    "bottom": {
+     "kind": "robin",
+     "h": 90.0,
+     "t_inf": 300.0
+    },
+    "top": {
+     "kind": "neumann",
+     "value": 0.0
+    }
+   }
+  },
+  "T_min": 319.99999999999847,
+  "T_max": 360.0,
+  "max_imbalance": 0.523091779550056,
+  "dU_final": -805895.0694150263,
+  "Q_final": -628241.942580544,
+  "window_note": "Full interval t in [0, 600.0]s",
+  "before": {
+   "overall_status": "unvalidated",
+   "overall_label": "Unvalidated Custom / On-Demand",
+   "limitations": null,
+   "axes": [
+    "unvalidated",
+    "pass",
+    "unvalidated",
+    "not_applicable",
+    "unvalidated",
+    "not_run",
+    "unvalidated",
+    "pass"
+   ],
+   "labels": [
+    "Unvalidated Model Run",
+    "IC Compliant",
+    "BCs Enforced (Reference Solver)",
+    "PDE Residual N/A (Reference)",
+    "Unvalidated Energy Audit",
+    "Comparison Not Run",
+    "Custom Configuration (Unvalidated)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "2D Sparse Crank-Nicolson (splu)",
+   "kind": "coarse_on_grid_cn",
+   "rel_l2": 0.0,
+   "l_inf": 0.0,
+   "rmse": 0.0,
+   "mae": 0.0,
+   "primary_max_imbalance": 0.523091779550056,
+   "reference_max_imbalance": 0.523091779550056,
+   "du_rel_diff": 0.0,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "Custom configuration: reference comparison measures numerical parity on the selected grid only; canonical acceptance gates do not apply.",
+    "Coarse/on-grid Crank-Nicolson reference (41x31x41, dt=15.00s) includes discretization error and is NOT the validated canonical benchmark.",
+    "Primary simulation itself was produced by a reference solver rather than a neural network prediction."
+   ],
+   "verdict": {
+    "overall_status": "unvalidated",
+    "overall_label": "Unvalidated Custom / On-Demand",
+    "limitations": null,
+    "axes": [
+     "unvalidated",
+     "pass",
+     "unvalidated",
+     "not_applicable",
+     "unvalidated",
+     "unvalidated",
+     "unvalidated",
+     "pass"
+    ],
+    "labels": [
+     "Unvalidated Model Run",
+     "IC Compliant",
+     "BCs Enforced (Reference Solver)",
+     "PDE Residual N/A (Reference)",
+     "Unvalidated Energy Audit",
+     "Custom / On-Demand Parity",
+     "Custom Configuration (Unvalidated)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "unvalidated",
+  "job_label": "Unvalidated Custom / On-Demand"
+ },
+ {
+  "request": {
+   "case_id": "Case-1B",
+   "nx": 101,
+   "nt": 21,
+   "execution_mode": "pinn_train",
+   "training_options": {
+    "adam_steps": 300,
+    "n_interior": 1024,
+    "seed": 42
+   }
+  },
+  "T_min": 308.0420255661011,
+  "T_max": 401.5695095062256,
+  "max_imbalance": 0.005771663418022823,
+  "dU_final": -197741.51355029643,
+  "Q_final": -211376.8352816503,
+  "window_note": "Full interval t in [0, 2000.0]s",
+  "before": {
+   "overall_status": "unvalidated",
+   "overall_label": "Unvalidated Custom / On-Demand",
+   "limitations": null,
+   "axes": [
+    "unvalidated",
+    "warning",
+    "unvalidated",
+    "unvalidated",
+    "unvalidated",
+    "not_run",
+    "pass",
+    "pass"
+   ],
+   "labels": [
+    "Unvalidated Model Run",
+    "IC Diagnostic Warning",
+    "BCs Unvalidated (On-Demand)",
+    "On-Demand PDE Residual",
+    "Unvalidated Energy Audit",
+    "Comparison Not Run",
+    "Canonical Preset (Locked)",
+    "Execution: Completed"
+   ]
+  },
+  "compare": {
+   "reference_method": "Closed-form analytical (Case-1B)",
+   "kind": "analytical_exact",
+   "rel_l2": 0.03928071480114822,
+   "l_inf": 8.258010866428833,
+   "rmse": 2.15937169344401,
+   "mae": 1.6102650790163258,
+   "primary_max_imbalance": 0.005771663418022823,
+   "reference_max_imbalance": 8.996785732276233e-16,
+   "du_rel_diff": null,
+   "coarse_rel_l2": null,
+   "limitations": [
+    "delta_u_rel_diff_at_final is null because net stored-energy change of the reference is ~0 (adiabatic redistribution)."
+   ],
+   "verdict": {
+    "overall_status": "unvalidated",
+    "overall_label": "Unvalidated Custom / On-Demand",
+    "limitations": null,
+    "axes": [
+     "unvalidated",
+     "warning",
+     "unvalidated",
+     "unvalidated",
+     "unvalidated",
+     "unvalidated",
+     "pass",
+     "pass"
+    ],
+    "labels": [
+     "Unvalidated Model Run",
+     "IC Diagnostic Warning",
+     "BCs Unvalidated (On-Demand)",
+     "On-Demand PDE Residual",
+     "Unvalidated Energy Audit",
+     "Custom / On-Demand Parity",
+     "Canonical Preset (Locked)",
+     "Execution: Completed"
+    ]
+   }
+  },
+  "job_status": "unvalidated",
+  "job_label": "Unvalidated Custom / On-Demand"
+ }
+]
