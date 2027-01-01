@@ -81,6 +81,7 @@ errors in the values assumed known. The bundled networks are retrained with `too
 - Everything runs in double precision on the CPU. Results of the original trained networks (mode `"pinn_pretrained"`) agree with the original to its float32 rounding.
 - L-BFGS is Scilab's `optim`, and random numbers differ, so a newly trained network is not identical to one trained in
   the original with the same seed. The average accuracy is similar.
+- The live benchmark and the thread backends need Windows; on Linux they are refused with a message. Everything else runs on both.
 - While a job runs, Scilab handles no other click: only the Cancel box responds; everything else waits for the job to end.
 
 ## Tests
@@ -88,6 +89,8 @@ errors in the values assumed known. The bundled networks are retrained with `too
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1
 ```
+
+GitHub runs them on every pull request: all of them on Linux, and all but the window test on Windows.
 
 `tests/expected_original.json` holds the numbers and verdicts of the original backend. After a change in the original,
 renew the inputs with its own Python (`<original>` is its folder):

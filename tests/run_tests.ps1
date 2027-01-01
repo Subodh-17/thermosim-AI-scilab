@@ -1,8 +1,8 @@
 # Runs every test file in its own Scilab, four at a time: powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1
-param([string]$Scilab = (Get-ChildItem 'C:\Program Files\scilab-*\bin\WScilex-cli.exe' | Sort-Object FullName | Select-Object -Last 1).FullName)
+param([string]$Scilab = (Get-ChildItem 'C:\Program Files\scilab-*\bin\WScilex-cli.exe' | Sort-Object FullName | Select-Object -Last 1).FullName, [string[]]$Skip = @())
 if (-not $Scilab) { Write-Error 'Scilab not found; pass -Scilab <path to WScilex-cli.exe>'; exit 2 }
 $jobs = @(); $failed = 0
-foreach ($t in Get-ChildItem "$PSScriptRoot\test_*.sce") {
+foreach ($t in Get-ChildItem "$PSScriptRoot\test_*.sce" | Where-Object { $_.BaseName -notin $Skip }) {
     while (@($jobs | Where-Object { -not $_.P.HasExited }).Count -ge 4) { Start-Sleep -Milliseconds 300 }
     $out = Join-Path $env:TEMP ("thermosim_" + $t.BaseName + ".txt")
     $p = Start-Process $Scilab -ArgumentList '-nb', '-quit', '-f', "`"$($t.FullName)`"" -RedirectStandardOutput $out -WindowStyle Hidden -PassThru

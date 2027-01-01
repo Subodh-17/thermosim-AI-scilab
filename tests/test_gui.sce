@@ -26,6 +26,7 @@ go("ui_show(""overview"")", "overview with history"); n = length(TS_G.hist); che
 ui_pick("Case-1A"); go("ui_show(""identify"")", "find properties page"); TS_G.h.unknown(1).value = 1; TS_G.h.unknown(4).value = 1; go("ui_ident_keys()", "tick unknowns"); check(and(TS_G.ident.keys == ["k" "h_right"]), "ticked values are taken"); go("ui_ident_example(); ui_ident_run()", "fit example data");
 check(typeof(TS_G.ident.r) == "st" & TS_G.msg == "", "fit result shown " + TS_G.msg); go("ui_ident_apply()", "use found values"); check(TS_G.page == "workspace" & abs(F_num(TS_G.form.k) - 70) < 2 & TS_G.form.custom == "1", "found conductivity goes to the workspace");
 ui_pick("Case-2B"); ui_show("identify"); go("for i = [1 2], TS_G.h.unknown(i).value = 1; end, for h = TS_G.h.unknown, h.value = 1; end, ui_ident_keys(); ui_ident_example(); ui_ident_run()", "fit that cannot work"); check(TS_G.msg <> "", "reason shown: " + strcat(TS_G.msg, " "));
-go("ui_show(""benchmarks""); ui_bench()", "live benchmark"); check(typeof(TS_G.bench) == "st", "benchmark result shown");
+go("ui_show(""benchmarks""); ui_bench()", "live benchmark");
+if getos() == "Windows" then check(typeof(TS_G.bench) == "st", "benchmark result shown"); else check(TS_G.bench == [] & grep(TS_G.msg, "Cannot control the maths library") <> [], "reason shown: " + TS_G.msg); end
 go("ui_close()", "closing the window"); check(~is_handle_valid(f), "window closed");
 finish();

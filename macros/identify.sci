@@ -43,7 +43,7 @@ function M = ts_read_measurements(p, path)
     L = mgetl(path); L = L(part(stripblanks(L), 1) <> "#" & stripblanks(L) <> ""); n = p.dim + 2; M = [];
     if size(L, "*") < 2 then error("The file needs a header line and at least one measurement."); end
     for i = 2:size(L, "*")
-        v = strtod(strsplit(L(i), ","))'; if length(v) <> n | or(isnan(v)) then error(msprintf("Measurement %d must hold %d numbers (%s).", i - 1, n, ["x, t, T" "x, y, t, T"](p.dim))); end
+        v = strtod(strsplit(L(i), ","))'; if length(v) <> n | or(isnan(v) | isinf(v)) then error(msprintf("Measurement %d must hold %d numbers (%s).", i - 1, n, ["x, t, T" "x, y, t, T"](p.dim))); end
         M = [M; v];
     end
     box = [p.Lx p.Ly p.t_max]; if or(M(:, 1:n - 1) < 0) | or(M(:, 1:n - 1) > ones(size(M, 1), 1) * box * (1 + 1e-9)) then error("A measurement lies outside the body or the simulated time."); end

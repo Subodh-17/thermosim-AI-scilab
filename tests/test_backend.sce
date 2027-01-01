@@ -42,5 +42,9 @@ q = M; q.relative_l2_delta_t = 0.5; check(verdict(q, "", []) == "fail", "a faile
 q = M; q.energy_convergence.converged = %f; check(verdict(q, "", []) == "fail", "unconverged energy evidence fails"); q = M; q.energy_convergence = []; check(verdict(q, "", []) <> "pass", "missing energy evidence does not pass"); check(verdict(M, "", 0.5) == "fail", "a failed live comparison fails");
 r = ts_request("Case-1B"); run = ts_run(r); run.validation_status = "fail"; run.validation_label = "x"; run = ts_compare(run, "auto"); check(run.validation_status == "fail", "a comparison never lifts a failed verdict");
 r = ts_request("Case-1A"); r.mode = "pinn_train"; r.train.adam_steps = 20; run = ts_run(r); check(~run.sci_ok & run.validation_status == "unvalidated", "fresh training is never validated: " + run.validation_label);
-b = ts_benchmark("Case-0", %f); m = b.measurements; check(m(2).rel_l2_vs_seq < 1e-12, msprintf("1 and %d threads agree (speedup %.2f)", b.threads, m(2).speedup_vs_seq));
+if getos() == "Windows" then
+    b = ts_benchmark("Case-0", %f); m = b.measurements; check(m(2).rel_l2_vs_seq < 1e-12, msprintf("1 and %d threads agree (speedup %.2f)", b.threads, m(2).speedup_vs_seq));
+else // the thread count is set through a Windows library
+    check(execstr("ts_benchmark(""Case-0"", %f)", "errcatch", "n") <> 0 & grep(lasterror(), "Cannot control the maths library") <> [], "the thread benchmark is refused on this system");
+end
 finish();
