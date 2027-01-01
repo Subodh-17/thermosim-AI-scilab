@@ -89,6 +89,8 @@ errors in the values assumed known. The bundled networks are retrained with `too
 powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1
 ```
 
+GitHub runs them on every pull request: all of them on Linux, and all but the window test on Windows.
+
 `tests/expected_original.json` holds the numbers and verdicts of the original backend. After a change in the original,
 renew the inputs with its own Python (`<original>` is its folder):
 

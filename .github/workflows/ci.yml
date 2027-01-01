@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  SCILAB_URL: https://www.scilab.org/download/2026.1.0/scilab-2026.1.0.bin
+
+jobs:
+  linux:
+    name: All tests on Linux, window included
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ~/scilab-2026.1.0
+          key: scilab-linux-x64-2026.1.0
+      - name: Install Scilab
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1 libxt6 libxrender1 libxtst6 libxi6 libncurses6 > /dev/null
+          if [ "${{ steps.cache.outputs.cache-hit }}" != "true" ]; then curl -sSfL "$SCILAB_URL.x86_64-linux-gnu.tar.xz" | tar -xJ -C ~; fi
+      - name: Run the tests
+        run: |
+          run() {
+            log="$RUNNER_TEMP/$(basename "$1").txt"
+            timeout 600 xvfb-run -a ~/scilab-2026.1.0/bin/scilab-adv-cli -nb -quit -f "$1" > "$log" 2>&1
+            # A crashed test can exit 0, so its own last line decides.
+            if grep -qx PASSED "$log"; then echo "PASS  $1  ($(grep -c '^  ok' "$log") checks)"; else echo "::error::$1 failed"; grep -v '^  ok' "$log" | tail -n 25; return 1; fi
+          }
+          export -f run
+          ls tests/test_*.sce | xargs -P 2 -I{} bash -c 'run {}'
+      - name: The tests leave no files behind
+        run: test -z "$(git status --porcelain)" || { git status --short; exit 1; }
+
+  # The program is used on Windows. The window test runs on Linux only: Scilab stops at the first graphics window on these machines.
+  windows:
+    name: Calculation tests on Windows
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Scilab
+        shell: pwsh
+        run: |
+          curl.exe --fail --silent --show-error --location "$env:SCILAB_URL.x64.exe" -o "$env:RUNNER_TEMP\scilab.exe"
+          $p = Start-Process "$env:RUNNER_TEMP\scilab.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','"/DIR=C:\Program Files\scilab-2026.1.0"' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Scilab was not installed (exit $($p.ExitCode))" }
+      - name: Run the tests
+        shell: powershell
+        run: .\tests\run_tests.ps1 -Skip test_gui
