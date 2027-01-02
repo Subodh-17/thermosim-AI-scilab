@@ -3,7 +3,12 @@
 Run with the original project's Python (needs torch):
     <original>/.venv/Scripts/python.exe tools/export_checkpoints.py <original project folder>
 """
-import hashlib, json, re, shutil, subprocess, sys
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import torch
@@ -35,5 +40,5 @@ for case in ("Case-0", "Case-1A", "Case-1B", "Case-2A", "Case-2B"):
     print(case, doc["sizes"], len(doc["params"]), "lift" if pre else "")
 
 ts = subprocess.run(["git", "-C", str(src), "show", "HEAD:frontend/src/data/recordedBenchmarks.ts"], capture_output=True, check=True).stdout.decode("utf-8")
-body = re.search(r"RECORDED_BENCHMARKS = (\{.*\}) as const", ts, re.S).group(1)
+body = re.search(r"RECORDED_BENCHMARKS = (\{.*\}) as const", ts, re.DOTALL).group(1)
 (here / "data/recorded_benchmarks.json").write_text(json.dumps(json.loads(body)), "utf-8")

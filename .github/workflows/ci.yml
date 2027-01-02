@@ -38,8 +38,34 @@ jobs:
           }
           export -f run
           ls tests/test_*.sce | xargs -P 2 -I{} bash -c 'run {}'
+      - name: Check the code
+        run: |
+          python3 tools/lint.py
+          pip install --quiet ruff==0.16.9
+          ruff check tools
       - name: The tests leave no files behind
         run: test -z "$(git status --porcelain)" || { git status --short; exit 1; }
+
+  coverage:
+    name: Lines run by the tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ~/scilab-2026.1.0
+          key: scilab-linux-x64-2026.1.0
+      - name: Install Scilab
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1 libxt6 libxrender1 libxtst6 libxi6 libncurses6 > /dev/null
+          if [ "${{ steps.cache.outputs.cache-hit }}" != "true" ]; then curl -sSfL "$SCILAB_URL.x86_64-linux-gnu.tar.xz" | tar -xJ -C ~; fi
+      - name: Measure
+        run: |
+          set -o pipefail
+          python3 tools/coverage.py --scilab "xvfb-run -a $HOME/scilab-2026.1.0/bin/scilab-adv-cli" | tee -a "$GITHUB_STEP_SUMMARY"
 
   # The program is used on Windows. The window test runs on Linux only: Scilab stops at the first graphics window on these machines.
   windows:

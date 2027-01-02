@@ -46,11 +46,24 @@ function [v, dv] = ts_lift_eval(lift, Z)
     if typeof(lift) == "st" then lift = list(lift); end
     for q = lift
         d = q.dist_sign * (Z(:, q.step_axis + 1) - q.step_coord_tilde); A = q.delta_theta_step;
-        t = Z(:, $); on = 1 * (t > 0); t(t <= 0) = 1; r = sqrt(q.fo_max * t); s = d ./ (2 * r); e = exp(-s.^2); kind = "dirichlet"; if isfield(q, "kind") then kind = q.kind; end
+        t = Z(:, $);
+        on = 1 * (t > 0);
+        t(t <= 0) = 1;
+        r = sqrt(q.fo_max * t);
+        s = d ./ (2 * r);
+        e = exp(-s.^2);
+        kind = "dirichlet";
+        if isfield(q, "kind") then
+            kind = q.kind;
+        end
         select kind
         case "dirichlet" then u = erfc(s); du = -e ./ (sqrt(%pi) * r);
         case "neumann" then u = 2 * r / sqrt(%pi) .* e - d .* erfc(s); du = -erfc(s);
-        case "robin" then x = e .* erfcx(s + q.bi * r); u = (erfc(s) - x) / q.bi; du = -x; // flux through the wall falls from 1 as the surface follows the ambient
+        // flux through the wall falls from 1 as the surface follows the ambient
+        case "robin" then
+            x = e .* erfcx(s + q.bi * r);
+            u = (erfc(s) - x) / q.bi;
+            du = -x;
         end
         v = v + on .* A .* u; k = q.step_axis + 1; dv(:, k) = dv(:, k) + on .* A .* q.dist_sign .* du;
     end

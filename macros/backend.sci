@@ -44,8 +44,8 @@ endfunction
 function r = ts_request(case_id)
     // Default request for a canonical case. Set r.custom to a ts_custom struct to override the physics.
     p = ts_case(case_id);
-    r = struct("case_id", case_id, "custom", [], "mode", "pinn_pretrained", "backend", "auto", "solver", "auto", "nx", 101, "ny", 0, "nt", 21, ..
-        "train", struct("model_type", "mlp", "adam_steps", 300, "n_interior", 1024, "seed", 42));
+    r = struct("case_id", case_id, "custom", [], "mode", "pinn_pretrained", "backend", "auto", "solver", "auto", "nx", 101, "ny", 0, ..
+        "nt", 21, "train", struct("model_type", "mlp", "adam_steps", 300, "n_interior", 1024, "seed", 42));
     if p.dim == 2 then r.nx = 51; r.ny = 51; end
     if ts_gates(case_id).reference_only then r.mode = "reference"; end
 endfunction
@@ -86,9 +86,13 @@ function e = ts_validate(r)
         ram = n * 40 / 1024^2 + 24;
         if ram > L.max_ram_mb then e = [e; msprintf("Estimated host RAM (%.1f MB) exceeds %d MB.", ram, L.max_ram_mb)]; end
     end
-    if ~or(r.mode == ["pinn_pretrained" "pinn_train" "pinn_newton" "reference"]) then e = [e; "Unknown execution mode ''" + r.mode + "''."]; end
+    if ~or(r.mode == ["pinn_pretrained" "pinn_train" "pinn_newton" "reference"]) then
+        e = [e; "Unknown execution mode ''" + r.mode + "''."];
+    end
     if ~or(r.backend == ["auto" "seq_cpu" "thread_cpu"]) then e = [e; "Unsupported parallel_backend ''" + r.backend + "''."]; end
-    if ~or(r.solver == ["auto" "analytical" "crank_nicolson" "spectral"]) then e = [e; "Unknown reference solver ''" + r.solver + "''."]; end
+    if ~or(r.solver == ["auto" "analytical" "crank_nicolson" "spectral"]) then
+        e = [e; "Unknown reference solver ''" + r.solver + "''."];
+    end
     if custom then
         if stripblanks(p.mat.name) == "" then e = [e; "Material name is required."]; end
         if ~(ts_pos(p.mat.k) & ts_pos(p.mat.rho) & ts_pos(p.mat.cp)) then e = [e; "Material k, rho, and cp must be > 0."]; end
@@ -100,7 +104,9 @@ function e = ts_validate(r)
             e = [e; "Initial condition T0 and amplitude must be finite numbers."];
         else
             if c.t0 <= 0 then e = [e; "SI initial baseline temperature T0 must be > 0 K."]; end
-            if c.kind <> "uniform" & c.t0 + min(0, c.amp) <= 0 then e = [e; "SI minimum initial temperature (T0 + min(0, amplitude)) must stay > 0 K."]; end
+            if c.kind <> "uniform" & c.t0 + min(0, c.amp) <= 0 then
+                e = [e; "SI minimum initial temperature (T0 + min(0, amplitude)) must stay > 0 K."];
+            end
         end
         if c.kind == "gaussian_hotspot" then
             if ~ts_pos(c.sigma) then e = [e; "Gaussian hotspot width sigma must be > 0."]; end
@@ -118,11 +124,19 @@ function e = ts_validate(r)
                 e = [e; at + "Dirichlet temperature must be > 0 K."];
             end
         end
-        if r.mode == "pinn_pretrained" then e = [e; "Canonical pretrained weights cannot be applied to modified physical inputs; use On-Demand PINN Training or the Reference Solver."]; end
-        if r.mode == "reference" & r.solver == "analytical" then e = [e; "Analytical solver is only available for unmodified canonical cases; use Crank-Nicolson or Auto."]; end
+        if r.mode == "pinn_pretrained" then
+            e = [e; "Canonical pretrained weights cannot be applied to modified physical inputs; use On-Demand PINN Training or the Reference Solver."];
+        end
+        if r.mode == "reference" & r.solver == "analytical" then
+            e = [e; "Analytical solver is only available for unmodified canonical cases; use Crank-Nicolson or Auto."];
+        end
     else
-        if r.mode == "pinn_pretrained" & ts_gates(r.case_id).reference_only then e = [e; "No canonical PINN checkpoint exists for ''" + r.case_id + "''; use the Reference Solver or On-Demand PINN Training."]; end
-        if r.mode == "reference" & r.solver == "analytical" & ~ts_has_analytical(r.case_id) then e = [e; "No analytical solution exists for ''" + r.case_id + "''; use Crank-Nicolson or Auto."]; end
+        if r.mode == "pinn_pretrained" & ts_gates(r.case_id).reference_only then
+            e = [e; "No canonical PINN checkpoint exists for ''" + r.case_id + "''; use the Reference Solver or On-Demand PINN Training."];
+        end
+        if r.mode == "reference" & r.solver == "analytical" & ~ts_has_analytical(r.case_id) then
+            e = [e; "No analytical solution exists for ''" + r.case_id + "''; use Crank-Nicolson or Auto."];
+        end
     end
     if r.mode == "pinn_train" then
         t = r.train;
@@ -130,7 +144,8 @@ function e = ts_validate(r)
         if ~ts_int(t.n_interior, 64, 4096) then
             e = [e; "Interior collocation points must be an integer in [64, 4096]."];
         elseif t.n_interior + 128 * (1 + 2 * p.dim) > L.max_collocation then
-            e = [e; msprintf("Collocation points (%d) exceed max_train_collocation_points=%d.", t.n_interior + 128 * (1 + 2 * p.dim), L.max_collocation)];
+            e = [e; msprintf("Collocation points (%d) exceed max_train_collocation_points=%d.", t.n_interior + 128 * (1 + 2 * p.dim), ..
+                L.max_collocation)];
         end
         if ~ts_int(t.seed, 0, 100000) then e = [e; "PRNG seed must be an integer in [0, 100000]."]; end
         if t.model_type == "step_lifted" & e == [] then
@@ -191,7 +206,8 @@ endfunction
 function c = ts_catalog(case_id)
     // What the overview and workspace show about one canonical case.
     p = ts_case(case_id); g = ts_gates(case_id); val = ts_validated_grid(p);
-    c = struct("p", p, "has_ckpt", %f, "model_type", "", "sha", "", "modes", ["pinn_newton" "pinn_train" "reference"], "metrics", [], "assess", [], "sci_ok", %f);
+    c = struct("p", p, "has_ckpt", %f, "model_type", "", "sha", "", "modes", ["pinn_newton" "pinn_train" "reference"], "metrics", [], ..
+        "assess", [], "sci_ok", %f);
     mode_ = "reference"; ev = "";
     if ~g.reference_only then
         mode_ = "pinn_pretrained"; ev = "checkpoint_missing"; sha = "";
@@ -216,7 +232,12 @@ function s = ts_mode_label(m)
 endfunction
 
 function s = ts_arch(model_type)
-    s = "HeatPINN"; if model_type == "step_lifted" then s = "StepLiftedHeatPINN"; elseif model_type == "newton" then s = "Gauss-Newton PINN"; end
+    s = "HeatPINN";
+    if model_type == "step_lifted" then
+        s = "StepLiftedHeatPINN";
+    elseif model_type == "newton" then
+        s = "Gauss-Newton PINN";
+    end
 endfunction
 
 function run = ts_run(r, report)
@@ -227,11 +248,13 @@ function run = ts_run(r, report)
     canonical = typeof(r.custom) <> "st"; if canonical then p = ts_case(r.case_id); else p = r.custom; end
     d = getdate(); t0 = ts_now();
     id = part(hash(msprintf("%s|%.3f|%.17g", p.case_id, t0, rand()), "sha256"), 1:16);
-    run = struct("simulation_id", id, "schema", "thermosim-scilab.run.v1", "request", r, "p", p, "canonical", canonical, "status", "running", ..
-        "submitted", msprintf("%04d-%02d-%02d %02d:%02d:%02d.%03d", d(1), d(2), d(6), d(7), d(8), d(9), d(10)), "error", "", "nx", r.nx, "ny", r.ny * (p.dim - 1), "nt", r.nt, ..
-        "model_type", "", "checkpoint_sha256", "", "source_label", "", "reference_solver", "", "reference_quality_kind", "", ..
-        "energy", [], "timing", struct("total", 0, "solve", 0, "load", 0, "audit", 0), "live", struct("ic", [], "eps", [], "pde", [], "bc", [], "dU_final", [], "E_scale", []), ..
-        "history", [], "assess", [], "sci_ok", %f, "validation_status", "pending", "validation_label", "Pending Validation", "T", []);
+    run = struct("simulation_id", id, "schema", "thermosim-scilab.run.v1", "request", r, "p", p, "canonical", canonical, "status", ..
+        "running", "submitted", msprintf("%04d-%02d-%02d %02d:%02d:%02d.%03d", d(1), d(2), d(6), d(7), d(8), d(9), d(10)), "error", "", ..
+        "nx", r.nx, "ny", r.ny * (p.dim - 1), "nt", r.nt, "model_type", "", "checkpoint_sha256", "", "source_label", "", ..
+        "reference_solver", "", "reference_quality_kind", "", "energy", [], "timing", ..
+        struct("total", 0, "solve", 0, "load", 0, "audit", 0), "live", ..
+        struct("ic", [], "eps", [], "pde", [], "bc", [], "dU_final", [], "E_scale", []), "history", [], "assess", [], "sci_ok", %f, ..
+        "validation_status", "pending", "validation_label", "Pending Validation", "T", []);
     TS_CANCEL = %f; TS_JOB = struct("deadline", t0 + ts_limits().timeout_s, "shown", 0, "report", report);
     ierr = execstr("run = ts_execute(run);", "errcatch", "n"); [msg, n] = lasterror();
     TS_JOB = []; run.timing.total = ts_now() - t0;
@@ -247,7 +270,9 @@ endfunction
 function run = ts_execute(run)
     r = run.request; p = run.p; [x, y, t] = ts_axes(p, r.nx, r.ny, r.nt);
     n = ts_cores(); if r.backend == "seq_cpu" then n = 1; end
-    if ~ts_threads(n) & r.backend <> "auto" then error("Cannot control the maths library''s thread count on this system; use the Engine Native backend."); end
+    if ~ts_threads(n) & r.backend <> "auto" then
+        error("Cannot control the maths library''s thread count on this system; use the Engine Native backend.");
+    end
     net = []; metrics = []; ev = ""; s0 = ts_now();
     select r.mode
     case "pinn_pretrained" then
@@ -266,7 +291,10 @@ function run = ts_execute(run)
         c = ts_loss(net, ts_collocation(p, 256, 64, 64, 10042), cfg.w); run.live.pde = c.pde; run.live.bc = c.bc;
     case "pinn_newton" then
         run.model_type = "newton"; s = "trained now";
-        if run.canonical then [net, run.checkpoint_sha256] = ts_net_load(p.case_id, %t); run.timing.load = ts_now() - s0; s = "bundled network";
+        if run.canonical then
+            [net, run.checkpoint_sha256] = ts_net_load(p.case_id, %t);
+            run.timing.load = ts_now() - s0;
+            s = "bundled network";
         else [net, run.history] = ts_newton(p, ts_newton_config(p)); end
         T = ts_predict(p, net, x, y, t); run.source_label = "PINN Prediction (" + ts_arch(run.model_type) + ", " + s + ")";
         c = ts_loss(net, ts_collocation(p, 1024, 256, 256, 10042), [1 1 1]); run.live.pde = c.pde; run.live.bc = c.bc;
@@ -276,18 +304,33 @@ function run = ts_execute(run)
         run.source_label = "Reference Solver (" + run.reference_solver + ")";
     end
     run.timing.solve = ts_now() - s0; s0 = ts_now();
-    a = ts_audit(p, net, x, y, t, T); if r.mode == "pinn_newton" then a.full = ts_first_law(p, net, t); a.win = a.full; a.start = 1; a.note = "full run, start-up included"; end, run.timing.audit = ts_now() - s0;
+    a = ts_audit(p, net, x, y, t, T);
+    if r.mode == "pinn_newton" then
+        a.full = ts_first_law(p, net, t);
+        a.win = a.full;
+        a.start = 1;
+        a.note = "full run, start-up included";
+    end,
+    run.timing.audit = ts_now() - s0;
     w = a.win;
-    run.energy = struct("E_scale", w.E_scale, "max_imbalance", w.max_imbalance, "final_imbalance", w.ratio($), "window_note", a.note, "start", a.start, ..
-        "full_interval_max_imbalance", a.full.max_imbalance, "dU", w.dU, "Q", w.Q, "ratio", w.ratio, "boundary_flux_mismatch", a.flux);
+    run.energy = struct("E_scale", w.E_scale, "max_imbalance", w.max_imbalance, "final_imbalance", w.ratio($), "window_note", a.note, ..
+        "start", a.start, "full_interval_max_imbalance", a.full.max_imbalance, "dU", w.dU, "Q", w.Q, "ratio", w.ratio, ..
+        "boundary_flux_mismatch", a.flux);
     [X, Y] = ts_nodes(x, y);
     run.live.ic = max(abs(T(:, 1) - ts_ic(p, X, Y))); run.live.eps = w.max_imbalance;
     run.live.dU_final = a.full.dU($); run.live.E_scale = a.full.E_scale;
     q = ts_assess_input(p, run.canonical, r.mode, "completed", run.nx, run.ny, run.nt);
-    q.metrics = metrics; q.evidence_error = ev; q.ic = run.live.ic; q.eps = run.live.eps; q.pde = run.live.pde; q.bc = run.live.bc; q.ref_kind = run.reference_quality_kind;
+    q.metrics = metrics;
+    q.evidence_error = ev;
+    q.ic = run.live.ic;
+    q.eps = run.live.eps;
+    q.pde = run.live.pde;
+    q.bc = run.live.bc;
+    q.ref_kind = run.reference_quality_kind;
     if r.mode == "pinn_newton" then
         m = ts_metrics(T, ts_spectral(p, x, y, t), ts_scaling(p).T_base); run.live.accuracy = m.relative_l2_delta_t;
-        run.assess = ts_assess_live(p, run.canonical, ts_grid_text(run.nx, run.ny, run.nt), m, run.live.ic, run.live.eps, run.live.pde, run.live.bc);
+        run.assess = ts_assess_live(p, run.canonical, ts_grid_text(run.nx, run.ny, run.nt), m, run.live.ic, run.live.eps, run.live.pde, ..
+            run.live.bc);
         run.sci_ok = run.assess.overall_status <> "fail";
     else [run.assess, run.sci_ok] = ts_assess(q); end
     run.validation_status = run.assess.overall_status; run.validation_label = run.assess.overall_label;
@@ -316,15 +359,22 @@ function [R, name, cfg] = ts_reference_2b(p, x, y, t)
     same = nx == 101 & ny == 101;
     if nt > 201 then
         kind = "non_authoritative_high_nt_cn"; name = msprintf("2D Sparse Crank-Nicolson (Non-Authoritative High-Nt 101x101x%d)", nt);
-        how = "exact_time_high_nt_cn"; if ~same then how = "exact_time_spatial_linear_high_nt_cn"; if on then how = "exact_time_spatial_subgrid_high_nt_cn"; end, end
+        how = "exact_time_high_nt_cn";
+        if ~same then
+            how = "exact_time_spatial_linear_high_nt_cn";
+            if on then
+                how = "exact_time_spatial_subgrid_high_nt_cn";
+            end,
+        end
     else
         name = "2D Sparse Crank-Nicolson (Validated 101x101x201 Methodology)";
         if same & or(nt == [101 201]) then kind = "validated_benchmark_exact"; how = "exact_identity";
         elseif on & ont then kind = "validated_benchmark_subgrid"; how = "exact_aligned_subgrid";
         else kind = "validated_benchmark_interpolated"; how = "linear interpolation (t, x, y)"; end
     end
-    cfg = struct("nx", nx, "ny", ny, "nt", nt, "dt", t(2) - t(1), "ref_solve_nx", 101, "ref_solve_ny", 101, "ref_solve_nt", ns, "ref_solve_dt", tv(2), ..
-        "rannacher_startup", %t, "interpolated_to_request_grid", ~or(how == ["exact_identity" "exact_time_high_nt_cn"]), "interpolation_method", how, "reference_kind", kind);
+    cfg = struct("nx", nx, "ny", ny, "nt", nt, "dt", t(2) - t(1), "ref_solve_nx", 101, "ref_solve_ny", 101, "ref_solve_nt", ns, ..
+        "ref_solve_dt", tv(2), "rannacher_startup", %t, "interpolated_to_request_grid", ..
+        ~or(how == ["exact_identity" "exact_time_high_nt_cn"]), "interpolation_method", how, "reference_kind", kind);
 endfunction
 
 function [run, c] = ts_compare(run, solver)
@@ -340,13 +390,15 @@ function [run, c] = ts_compare(run, solver)
         [R, name, cfg] = ts_reference_2b(p, x, y, t); m = ts_metrics(T, R, sc.T_base);
         if or([run.nx run.ny run.nt] <> 101) then
             [G, gname] = ts_reference(p, x, y, t, solver); gm = ts_metrics(T, G, sc.T_base);
-            coarse = struct("reference_method", gname, "relative_l2_delta_t", gm.relative_l2_delta_t, "l_inf", gm.l_inf, "gap", gm.relative_l2_delta_t - m.relative_l2_delta_t);
+            coarse = struct("reference_method", gname, "relative_l2_delta_t", gm.relative_l2_delta_t, "l_inf", gm.l_inf, "gap", ..
+                gm.relative_l2_delta_t - m.relative_l2_delta_t);
         end
     else
         [R, name] = ts_reference(p, x, y, t, solver); m = ts_metrics(T, R, sc.T_base);
-        cfg = struct("nx", run.nx, "ny", run.ny, "nt", run.nt, "dt", t(2) - t(1), "ref_solve_nx", run.nx, "ref_solve_ny", run.ny, "ref_solve_nt", run.nt, "ref_solve_dt", t(2) - t(1), ..
-            "rannacher_startup", p.is_step & strindex(name, "Crank") <> [], "interpolated_to_request_grid", %f, "interpolation_method", "exact_on_grid", ..
-            "reference_kind", ts_reference_kind(p, run.canonical, run.nx, run.ny, run.nt, name));
+        cfg = struct("nx", run.nx, "ny", run.ny, "nt", run.nt, "dt", t(2) - t(1), "ref_solve_nx", run.nx, "ref_solve_ny", run.ny, ..
+            "ref_solve_nt", run.nt, "ref_solve_dt", t(2) - t(1), "rannacher_startup", p.is_step & strindex(name, "Crank") <> [], ..
+            "interpolated_to_request_grid", %f, "interpolation_method", "exact_on_grid", "reference_kind", ..
+            ts_reference_kind(p, run.canonical, run.nx, run.ny, run.nt, name));
     end
     kind = cfg.reference_kind;
     ra = ts_audit(p, [], x, y, t, R); pa = ts_energy(p, x, y, t, T, []);
@@ -355,35 +407,61 @@ function [run, c] = ts_compare(run, solver)
     if k <> [] then du_max = max(abs(pa.dU(k) - ra.full.dU(k)) ./ abs(ra.full.dU(k))); end
 
     grid = ts_grid_text(run.nx, run.ny, run.nt); lim = [];
-    if ~run.canonical & ~live then lim = [lim; "Custom configuration: reference comparison measures numerical parity on the selected grid only; canonical acceptance gates do not apply."]; end
-    if p.is_step & ~live then lim = [lim; "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020)."]; end
-    if cfg.interpolated_to_request_grid then lim = [lim; "Validated 101x101x201 Crank-Nicolson reference was mapped onto request grid " + grid + " via " + cfg.interpolation_method + "; see the coarse on-grid comparison for on-grid CN sensitivity."]; end
-    if kind == "coarse_on_grid_cn" then lim = [lim; msprintf("Coarse/on-grid Crank-Nicolson reference (%s, dt=%.2fs) includes discretization error and is NOT the validated canonical benchmark.", grid, cfg.dt)]; end
-    if kind == "non_authoritative_high_nt_cn" then lim = [lim; msprintf("High-Nt comparison (%s, dt=%.2fs) exceeds canonical 101x101x201 (dt=5.0s) validated methodology; solved CN directly at requested nt to avoid up to 25 K wall-step temporal interpolation error, and verdict is non-authoritative.", grid, cfg.dt)]; end
-    if run.request.mode == "reference" then lim = [lim; "Primary simulation itself was produced by a reference solver rather than a neural network prediction."]; end
-    if du_end == [] then lim = [lim; "delta_u_rel_diff_at_final is null because net stored-energy change of the reference is ~0 (adiabatic redistribution)."]; end
+    if ~run.canonical & ~live then
+        lim = [lim; "Custom configuration: reference comparison measures numerical parity on the selected grid only; canonical acceptance gates do not apply."];
+    end
+    if p.is_step & ~live then
+        lim = [lim; "Step-discontinuous boundary data: energy imbalance comparison uses post-step window t > 0 to exclude t^{-1/2} startup singularity quadrature artifact (ADR-020)."];
+    end
+    if cfg.interpolated_to_request_grid then
+        lim = [lim; "Validated 101x101x201 Crank-Nicolson reference was mapped onto request grid " + grid + " via " + ..
+            cfg.interpolation_method + "; see the coarse on-grid comparison for on-grid CN sensitivity."];
+    end
+    if kind == "coarse_on_grid_cn" then
+        lim = [lim; msprintf("Coarse/on-grid Crank-Nicolson reference (%s, dt=%.2fs) includes discretization error and is NOT the validated canonical benchmark.", grid, cfg.dt)];
+    end
+    if kind == "non_authoritative_high_nt_cn" then
+        lim = [lim; msprintf("High-Nt comparison (%s, dt=%.2fs) exceeds canonical 101x101x201 (dt=5.0s) validated methodology; solved CN directly at requested nt to avoid up to 25 K wall-step temporal interpolation error, and verdict is non-authoritative.", grid, cfg.dt)];
+    end
+    if run.request.mode == "reference" then
+        lim = [lim; "Primary simulation itself was produced by a reference solver rather than a neural network prediction."];
+    end
+    if du_end == [] then
+        lim = [lim; "delta_u_rel_diff_at_final is null because net stored-energy change of the reference is ~0 (adiabatic redistribution)."];
+    end
 
     q = ts_assess_input(p, run.canonical, run.request.mode, run.status, run.nx, run.ny, run.nt); base = [];
     if run.canonical & run.request.mode == "pinn_pretrained" then
         [q.metrics, q.evidence_error] = ts_evidence(p.case_id, run.checkpoint_sha256); o = q.metrics; v = ts_validated_grid(p);
         s = ts_grid_text(v(1), v(2), v(3)); if p.case_id == "Case-2B" then s = s + " (CN nt=201)"; end
-        base = struct("label", "Historical Canonical Artifact (" + p.case_id + "/metrics.json)", "validated_grid", s, "relative_l2_delta_t", ts_num(ts_get(o, "relative_l2_delta_t")), ..
-            "l_inf", ts_num(ts_get(o, "l_inf")), "eps_e_nt401", ts_num(ts_get(o, "energy_convergence", "gated_value")));
+        base = struct("label", "Historical Canonical Artifact (" + p.case_id + "/metrics.json)", "validated_grid", s, ..
+            "relative_l2_delta_t", ts_num(ts_get(o, "relative_l2_delta_t")), "l_inf", ts_num(ts_get(o, "l_inf")), "eps_e_nt401", ..
+            ts_num(ts_get(o, "energy_convergence", "gated_value")));
     end
     q.ic = run.live.ic; q.eps = run.live.eps; q.pde = run.live.pde; q.bc = run.live.bc; q.cmp = m.relative_l2_delta_t; q.du = du_max;
     q.ref_kind = kind; if run.request.mode == "reference" then q.ref_kind = run.reference_quality_kind; end
     q.cmp_kind = kind;
     if live then as = run.assess; ok = run.sci_ok; else [as, ok] = ts_assess(q); end // a live verdict is complete already
-    c = struct("simulation_id", run.simulation_id, "primary_source", run.source_label, "reference_method", name, "reference_config", cfg, "metrics", m, ..
-        "energy", struct("primary_max_imbalance", run.live.eps, "reference_max_imbalance", ra.win.max_imbalance, "delta_u_final_primary", run.live.dU_final, "delta_u_final_reference", dr, "delta_u_rel_diff_at_final", du_end), ..
-        "coarse", coarse, "baseline", base, "assess", as, "limitations", matrix(lim, 1, -1), "T_ref", R);
+    c = struct("simulation_id", run.simulation_id, "primary_source", run.source_label, "reference_method", name, "reference_config", ..
+        cfg, "metrics", m, "energy", struct("primary_max_imbalance", run.live.eps, "reference_max_imbalance", ra.win.max_imbalance, ..
+        "delta_u_final_primary", run.live.dU_final, "delta_u_final_reference", dr, "delta_u_rel_diff_at_final", du_end), "coarse", ..
+        coarse, "baseline", base, "assess", as, "limitations", matrix(lim, 1, -1), "T_ref", R);
 
     // The stored verdict only gets stricter: a failure stays, and weak references never change it.
     if live | run.validation_status == "fail" | ~ts_authoritative(kind) then return, end
-    if run.request.mode == "reference" & run.reference_quality_kind == "coarse_on_grid_cn" then as.overall_label = run.validation_label; ok = %f; end
+    if run.request.mode == "reference" & run.reference_quality_kind == "coarse_on_grid_cn" then
+        as.overall_label = run.validation_label;
+        ok = %f;
+    end
     if as.overall_status <> "fail" then
-        if run.validation_status == "insufficient_evidence" then as.overall_status = run.validation_status; as.overall_label = run.validation_label; ok = %f;
-        elseif run.validation_status == "pass_with_limitations" & as.overall_status == "pass" then as.overall_status = run.validation_status; as.overall_label = run.validation_label; end
+        if run.validation_status == "insufficient_evidence" then
+            as.overall_status = run.validation_status;
+            as.overall_label = run.validation_label;
+            ok = %f;
+        elseif run.validation_status == "pass_with_limitations" & as.overall_status == "pass" then
+            as.overall_status = run.validation_status;
+            as.overall_label = run.validation_label;
+        end
     end
     run.assess = as; run.sci_ok = ok; run.validation_status = as.overall_status; run.validation_label = as.overall_label;
     ts_save_run(run);
@@ -450,8 +528,9 @@ function ts_export_csv(run, k, path)
     // One time frame as CSV with a provenance header.
     p = run.p; [x, y, t] = ts_axes(p, run.nx, run.ny, run.nt); [X, Y] = ts_nodes(x, y); u = ts_units(p);
     src = "run_id=" + run.simulation_id; if run.checkpoint_sha256 <> "" then src = src + ", checkpoint_sha256=" + run.checkpoint_sha256; end
-    h = ["# THERMOSIM AI (Scilab) frame export"; "# case_id=" + p.case_id + ", mode=" + run.request.mode + ", source=" + run.source_label; "# " + src; ..
-        "# validation=" + run.validation_label; msprintf("# frame=%d/%d, t=%.17g %s", k, run.nt, t(k), u.time)];
+    h = ["# THERMOSIM AI (Scilab) frame export"; "# case_id=" + p.case_id + ", mode=" + run.request.mode + ", source=" + ..
+        run.source_label; "# " + src; "# validation=" + run.validation_label; ..
+        msprintf("# frame=%d/%d, t=%.17g %s", k, run.nt, t(k), u.time)];
     if p.dim == 1 then
         b = ["x_" + u.coord + ",T_" + u.temp; msprintf("%.17g,%.17g\n", X, run.T(:, k))];
     else
@@ -463,9 +542,10 @@ endfunction
 function ts_export_json(run, c, path)
     // Complete bundle: physics, provenance, coordinates, fields and the comparison when there is one.
     p = run.p; [x, y, t] = ts_axes(p, run.nx, run.ny, run.nt);
-    b = struct("schema", "thermosim-scilab.export.v1", "simulation_id", run.simulation_id, "metadata", ts_manifest(p), "run", run, "coordinates", struct("x", x, "y", y, "t", t), ..
-        "temperature_layout", "one row per node (x fastest, then y), one column per time step", "temperature_field", run.T, ..
-        "metric_definitions", ts_metric_definitions(), "numerical_tolerances", ts_gates(p.case_id), "comparison", c);
+    b = struct("schema", "thermosim-scilab.export.v1", "simulation_id", run.simulation_id, "metadata", ts_manifest(p), "run", run, ..
+        "coordinates", struct("x", x, "y", y, "t", t), "temperature_layout", ..
+        "one row per node (x fastest, then y), one column per time step", "temperature_field", run.T, "metric_definitions", ..
+        ts_metric_definitions(), "numerical_tolerances", ts_gates(p.case_id), "comparison", c);
     b.run.T = [];
     mputl(toJSON(b), path);
 endfunction
