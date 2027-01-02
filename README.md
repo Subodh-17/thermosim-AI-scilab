@@ -99,8 +99,7 @@ python tools\coverage.py --scilab "'C:/Program Files/scilab-2026.1.0/bin/WScilex
 ```
 
 `lint.py` finds functions that are never called, defined twice or not defined at all, unused values and overlong lines.
-`coverage.py` counts which lines of `macros/` the tests run. On 2 January 2027 it was 91.6% on Windows. The least tested file is
-`domain_decomp.sci` (40.6%): its training loop is only started briefly.
+`coverage.py` counts which lines of `macros/` the tests run. On 2 January 2027 it was 94.3% on Windows.
 
 `tests/expected_original.json` holds the numbers and verdicts of the original backend. After a change in the original,
 renew the inputs with its own Python (`<original>` is its folder):
