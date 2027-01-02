@@ -96,7 +96,11 @@ endfunction
 function A = ts_spectral_axis(p, b1, b2, len, xq)
     // One direction by Chebyshev collocation, wall values eliminated through the boundary conditions.
     // The nodes evolve as v = V z with z' = lam z + Q f, Q = V^-1; at xq the field is P z + c, and one maps a constant added to v.
-    N = 72; if p.ic.kind == "gaussian_hotspot" then N = min(240, max(N, ceil(6 * len / p.ic.sigma))); end // a narrow hotspot needs more nodes
+    // a narrow hotspot needs more nodes
+    N = 72;
+    if p.ic.kind == "gaussian_hotspot" then
+        N = min(240, max(N, ceil(6 * len / p.ic.sigma)));
+    end
     k = (0:N)'; s = (1 - cos(%pi * k / N)) / 2 * len; c = [2; ones(N - 1, 1); 2] .* (-1).^k;
     D = s * ones(1, N + 1); D = D - D'; D = (c * (1 ./ c)') ./ (D + eye(D)); D = D - diag(sum(D, "c"));
     B = zeros(2, N + 1); g = [0; 0]; ends = list(b1, b2); at = [1 N + 1]; n = [-1 1];
@@ -111,7 +115,12 @@ function A = ts_spectral_axis(p, b1, b2, len, xq)
     in = 2:N; M = -B(:, at) \ B(:, in); c = B(:, at) \ g; D2 = D(in, :) * D;
     E = zeros(N + 1, N - 1); E(in, :) = eye(N - 1, N - 1); E(at, :) = M; c0 = zeros(N + 1, 1); c0(at) = c; // all nodes = E * inner + c0
     [V, L] = spec(D2 * E); V = real(V);
-    w = (-1).^k; w([1 N + 1]) = w([1 N + 1]) / 2; X = xq(:) * ones(1, N + 1) - ones(length(xq), 1) * s'; hit = abs(X) < 1e-12 * len; X(hit) = 1; // barycentric interpolation
+    // barycentric interpolation
+    w = (-1).^k;
+    w([1 N + 1]) = w([1 N + 1]) / 2;
+    X = xq(:) * ones(1, N + 1) - ones(length(xq), 1) * s';
+    hit = abs(X) < 1e-12 * len;
+    X(hit) = 1;
     W = (ones(length(xq), 1) * w') ./ X; r = find(or(hit, "c")); W(r, :) = 1 * hit(r, :); W = W ./ (sum(W, "c") * ones(1, N + 1));
     A = struct("s", s(in), "lam", real(diag(L)), "Q", inv(V), "f", D2 * c0, "P", W * E * V, "c", W * c0, "one", W * E * ones(N - 1, 1));
 endfunction

@@ -71,7 +71,7 @@ errors in the values assumed known. The bundled networks are retrained with `too
 | Energy audit, eight-axis validation verdict | `macros/conservation.sci`, `macros/validation.sci` |
 | Simulation manager, history, comparison, export | `macros/backend.sci` |
 | Live and recorded benchmarks | `macros/benchmark.sci`, `data/recorded_benchmarks.json` (measured with the original PyTorch program) |
-| Web workbench | `macros/gui.sci` |
+| Web workbench | `macros/gui.sci`, `macros/gui_results.sci`, `macros/gui_tools.sci` |
 | Trained networks | `checkpoints/`, converted from the original `.pt` files; the new ones are in `checkpoints/accurate/` |
 | — | `macros/newton.sci` (Gauss–Newton training, live verdict), `macros/identify.sci` (property fitting) |
 
@@ -90,7 +90,17 @@ errors in the values assumed known. The bundled networks are retrained with `too
 powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1
 ```
 
-GitHub runs them on every pull request: all of them on Linux, and all but the window test on Windows.
+GitHub runs them on every pull request: all of them on Linux, and all but the window test on Windows. It also runs two tools,
+which need only Python (and Scilab for the second one):
+
+```powershell
+python tools\lint.py
+python tools\coverage.py --scilab "'C:/Program Files/scilab-2026.1.0/bin/WScilex-cli.exe'"
+```
+
+`lint.py` finds functions that are never called, defined twice or not defined at all, unused values and overlong lines.
+`coverage.py` counts which lines of `macros/` the tests run. On 2 January 2027 it was 91.6% on Windows. The least tested file is
+`domain_decomp.sci` (40.6%): its training loop is only started briefly.
 
 `tests/expected_original.json` holds the numbers and verdicts of the original backend. After a change in the original,
 renew the inputs with its own Python (`<original>` is its folder):

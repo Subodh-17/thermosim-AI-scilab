@@ -13,11 +13,14 @@ endfunction
 function m = ts_material(name)
     select name
     case "Carbon Steel" then
-        m = struct("name", name, "k", 50, "rho", 7850, "cp", 460, "source_citation", "Nominal carbon steel engineering properties (Rev 2 Math Spec Sec. 4.2)");
+        m = struct("name", name, "k", 50, "rho", 7850, "cp", 460, "source_citation", ..
+            "Nominal carbon steel engineering properties (Rev 2 Math Spec Sec. 4.2)");
     case "Copper" then
-        m = struct("name", name, "k", 401, "rho", 8960, "cp", 385, "source_citation", "Nominal pure copper engineering properties (Rev 2 Math Spec Sec. 4.2)");
+        m = struct("name", name, "k", 401, "rho", 8960, "cp", 385, "source_citation", ..
+            "Nominal pure copper engineering properties (Rev 2 Math Spec Sec. 4.2)");
     else
-        m = struct("name", "Dimensionless Parity Medium (alpha=0.4)", "k", 0.4, "rho", 1, "cp", 1, "source_citation", "DeepXDE Heat Equation Demo (https://deepxde.readthedocs.io/en/stable/demos/pinn_forward/heat.html)");
+        m = struct("name", "Dimensionless Parity Medium (alpha=0.4)", "k", 0.4, "rho", 1, "cp", 1, "source_citation", ..
+            "DeepXDE Heat Equation Demo (https://deepxde.readthedocs.io/en/stable/demos/pinn_forward/heat.html)");
     end
 endfunction
 
@@ -75,7 +78,8 @@ function p = ts_case(id)
         p.description = "2D Carbon Steel plate with Gaussian hotspot IC, left Dirichlet 350 K, insulated top/bottom, right Robin Bi=2.0";
         p.dim = 2; p.Lx = 0.4; p.Ly = 0.3; p.t_max = 1000;
         p.ic = ts_ic_spec("gaussian_hotspot", 300, 100, 0.2, 0.15, 0.05);
-        p.bcs = struct("left", ts_bc("dirichlet", 350), "right", ts_bc("robin", 250, 300), "bottom", ts_bc("neumann", 0), "top", ts_bc("neumann", 0));
+        p.bcs = struct("left", ts_bc("dirichlet", 350), "right", ts_bc("robin", 250, 300), "bottom", ts_bc("neumann", 0), "top", ..
+            ts_bc("neumann", 0));
         p.is_step = %t;
         p.source_method = "2D Sparse Crank-Nicolson with Rannacher start-up";
     else
@@ -174,7 +178,8 @@ function sp = ts_step_lift(p)
         if b.kind == "dirichlet" then hot = [hot f]; end
     end
     if size(hot, "*") <> 1 then
-        error("StepLiftedHeatPINN requires exactly one constant-temperature Dirichlet step face; case ''" + p.case_id + "'' has [" + strcat(["" hot], " ") + " ].");
+        error("StepLiftedHeatPINN requires exactly one constant-temperature Dirichlet step face; case ''" + p.case_id + "'' has [" + ..
+            strcat(["" hot], " ") + " ].");
     end
     sc = ts_scaling(p);
     [X, Y] = ts_face_points(p, hot, 65);
@@ -212,7 +217,8 @@ function [x, y, t] = ts_axes(p, nx, ny, nt)
 endfunction
 
 function u = ts_units(p)
-    u = struct("coord", "m", "time", "s", "temp", "K", "flux", "W/m^2", "h", "W/(m^2*K)", "k", "W/(m*K)", "rho", "kg/m^3", "cp", "J/(kg*K)", "alpha", "m^2/s", "energy", "J");
+    u = struct("coord", "m", "time", "s", "temp", "K", "flux", "W/m^2", "h", "W/(m^2*K)", "k", "W/(m*K)", "rho", "kg/m^3", "cp", ..
+        "J/(kg*K)", "alpha", "m^2/s", "energy", "J");
     if ts_dimless(p) then
         for f = fieldnames(u)', u(f) = "dimensionless"; end
     end
@@ -233,9 +239,10 @@ function m = ts_manifest(p)
         else d = msprintf("Spatially varying T_0 in [%.4g, %.4g] %s (%s)", lo, hi, u.temp, p.description); end
     end
     mat = p.mat; mat.units = struct("k", u.k, "rho", u.rho, "cp", u.cp, "alpha", u.alpha);
-    m = struct("case_id", p.case_id, "description", p.description, "governing_equation", "rho * cp * dT/dt = div(k * grad(T)) + q''''''", ..
-        "dimension", p.dim, "geometry", struct("Lx", p.Lx, "Ly", p.Ly, "units", u.coord), "t_max", p.t_max, "time_units", u.time, ..
-        "temperature_units", u.temp, "material", mat, "alpha", ts_alpha(p), ..
-        "initial_temperature", struct("description", d, "units", u.temp, "min", lo, "max", hi, "mean", mean(T0)), ..
-        "boundary_conditions", p.bcs, "units", p.units, "scaling", sc, "is_step_discontinuous", p.is_step, "source_method", p.source_method);
+    m = struct("case_id", p.case_id, "description", p.description, "governing_equation", ..
+        "rho * cp * dT/dt = div(k * grad(T)) + q''''''", "dimension", p.dim, "geometry", ..
+        struct("Lx", p.Lx, "Ly", p.Ly, "units", u.coord), "t_max", p.t_max, "time_units", u.time, "temperature_units", u.temp, ..
+        "material", mat, "alpha", ts_alpha(p), "initial_temperature", ..
+        struct("description", d, "units", u.temp, "min", lo, "max", hi, "mean", mean(T0)), "boundary_conditions", p.bcs, "units", ..
+        p.units, "scaling", sc, "is_step_discontinuous", p.is_step, "source_method", p.source_method);
 endfunction

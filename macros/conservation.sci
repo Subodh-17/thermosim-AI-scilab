@@ -31,7 +31,8 @@ function dn = ts_fd_normals(p, x, y, T)
     nx = length(x); ny = max(1, length(y)); dn = struct();
     for f = ts_faces(p)
         if or(f == ["left" "right"]) then h = x(2) - x(1); else h = y(2) - y(1); end
-        dn(f) = (3 * T(ts_face_nodes(f, nx, ny, 0), :) - 4 * T(ts_face_nodes(f, nx, ny, 1), :) + T(ts_face_nodes(f, nx, ny, 2), :)) / (2 * h);
+        dn(f) = (3 * T(ts_face_nodes(f, nx, ny, 0), :) - 4 * T(ts_face_nodes(f, nx, ny, 1), :) + ..
+            T(ts_face_nodes(f, nx, ny, 2), :)) / (2 * h);
     end
 endfunction
 
